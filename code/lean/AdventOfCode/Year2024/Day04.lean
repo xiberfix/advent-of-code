@@ -1,8 +1,24 @@
-import Batteries.Data.List
 import AdventOfCode.Utils
 
-namespace Year2024.Day04
 
+def List.product (xs : List α) (ys : List β) : List (α × β) :=
+  xs.flatMap (fun x => ys.map (x, · ))
+
+def List.toChunks {α} : Nat → List α → List (List α)
+  | _, [] => []
+  | 0, xs => [xs]
+  | n, x :: xs =>
+    let rec go : List α → Array α → Array (List α) → List (List α)
+    | [], acc₁, acc₂ => acc₂.push acc₁.toList |>.toList
+    | x :: xs, acc₁, acc₂ =>
+      if acc₁.size == n then
+        go xs ((Array.mkEmpty n).push x) (acc₂.push acc₁.toList)
+      else
+        go xs (acc₁.push x) acc₂
+    go xs #[x] #[]
+
+
+namespace Year2024.Day04
 
 structure Grid (α : Type u) where
   data : Array α
@@ -25,14 +41,14 @@ def Grid.getD (g : Grid α) (pos : Vec₂ Int) (default : α) : α :=
 
 
 def Grid.parse! (s : String) : Grid Char :=
-  let lines := s.trim.splitOn "\n"
+  let lines := s.trimAscii.toString.splitOn "\n"
   let data := lines |>.flatMap (·.toList) |>.toArray
   let size := ⟨lines[0]!.length, lines.length⟩
   { data, size }
 
 instance : ToString (Grid Char) where
   toString g :=
-    let lines := g.data.toList.toChunks g.size.x |>.map String.mk
+    let lines := g.data.toList.toChunks g.size.x |>.map String.ofList
     lines.intersperse "\n" |> String.join
 
 
@@ -82,7 +98,7 @@ SMSMSASXSS
 SAXAMASAAA
 MAMMMXMMMM
 MXMXAXMASX
-".trimLeft
+"
 
 #eval part₁ test -- 18
 #eval part₂ test -- 0
