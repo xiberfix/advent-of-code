@@ -20,37 +20,16 @@ def List.toChunks {α} : Nat → List α → List (List α)
 
 namespace Year2024.Day04
 
-structure Grid (α : Type u) where
-  data : Array α
-  width : Nat
-  height : Nat
-deriving Inhabited, Repr
-
-def Grid.get? (g : Grid α) (pos : Vec₂) : Option α := do
-  let x ← pos.x.toNat?
-  let y ← pos.y.toNat?
-  guard (x < g.width)
-  guard (y < g.height)
-  let index := g.width * y + x
-  g.data[index]?
-
-def Grid.get! [Inhabited α] (g : Grid α) (pos : Vec₂) : α :=
-  g.get? pos |>.get!
-
-def Grid.getD (g : Grid α) (pos : Vec₂) (default : α) : α :=
-  g.get? pos |>.getD default
-
-
 def Grid.parse! (s : String) : Grid Char :=
   let lines := s.trimAscii.toString.splitOn "\n"
-  let data := lines |>.flatMap (·.toList) |>.toArray
+  let cells := lines |>.flatMap (·.toList) |>.toArray
   let width := lines[0]!.length
   let height := lines.length
-  { data, width, height }
+  { cells, width, height }
 
 instance : ToString (Grid Char) where
   toString g :=
-    let lines := g.data.toList.toChunks g.width |>.map String.ofList
+    let lines := g.cells.toList.toChunks g.width |>.map String.ofList
     lines.intersperse "\n" |> String.join
 
 
@@ -64,7 +43,7 @@ def directions : List Vec₂ := [
   ⟨-1,  1⟩, ⟨ 0,  1⟩, ⟨ 1,  1⟩,
 ]
 
-def Grid.positions (g : Grid α) : List Vec₂ :=
+def _root_.Grid.positions (g : Grid α) : List Vec₂ :=
   let xs := List.range g.width |>.map Int.ofNat
   let ys := List.range g.height |>.map Int.ofNat
   List.product xs ys |>.map (fun (x, y) => ⟨x, y⟩)
