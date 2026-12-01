@@ -83,8 +83,18 @@ def part₁ (input : String) : Int :=
     |>.length
 
 
+def offsets : List V := [ ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩, ⟨-1, 1⟩, ⟨1, -1⟩ ]
+
+def patterns : List String := [ "AMSMS", "AMSSM", "ASMMS", "ASMSM" ]
+
+def extract (p : V) (os : List V) := os.map (p + ·)
+
 def part₂ (input : String) : Int :=
-  0
+  let g := parse input
+  g.positions
+    |>.map (fun pos => (extract pos offsets) |>.map (fun p => g.getD p '.') |> String.ofList)
+    |>.filter (fun val => patterns.any (· == val))
+    |>.length
 
 
 def test : String := r"
@@ -101,4 +111,4 @@ MXMXAXMASX
 "
 
 #eval part₁ test -- 18
-#eval part₂ test -- 0
+#eval part₂ test -- 9
