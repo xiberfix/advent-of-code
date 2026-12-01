@@ -29,3 +29,12 @@ def Std.Iter.findIdx? [Iterator α Id β] [IteratorLoop α Id Id]
 def Std.Iter.zipNext [Iterator α Id β]
     (it : Iter (α := α) β) :=
   it.zip (it.drop 1)
+
+def Std.Iter.uniform? [Iterator α Id β] [IteratorLoop α Id Id] [BEq β]
+    (it : Iter (α := α) β) : Option β := Id.run do
+  let mut first := none
+  for x in it do
+    match first with
+    | none   => first := some x
+    | some y => if x != y then return none
+  return first
