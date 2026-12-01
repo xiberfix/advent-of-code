@@ -22,33 +22,35 @@ namespace Year2024.Day04
 
 structure Grid (α : Type u) where
   data : Array α
-  size : Vec₂ Nat
+  width : Nat
+  height : Nat
 deriving Inhabited, Repr
 
-def Grid.get? (g : Grid α) (pos : Vec₂ Int) : Option α := do
+def Grid.get? (g : Grid α) (pos : Vec₂) : Option α := do
   let x ← pos.x.toNat?
   let y ← pos.y.toNat?
-  guard (x < g.size.x)
-  guard (y < g.size.y)
-  let index := g.size.x * y + x
+  guard (x < g.width)
+  guard (y < g.height)
+  let index := g.width * y + x
   g.data[index]?
 
-def Grid.get! [Inhabited α] (g : Grid α) (pos : Vec₂ Int) : α :=
+def Grid.get! [Inhabited α] (g : Grid α) (pos : Vec₂) : α :=
   g.get? pos |>.get!
 
-def Grid.getD (g : Grid α) (pos : Vec₂ Int) (default : α) : α :=
+def Grid.getD (g : Grid α) (pos : Vec₂) (default : α) : α :=
   g.get? pos |>.getD default
 
 
 def Grid.parse! (s : String) : Grid Char :=
   let lines := s.trimAscii.toString.splitOn "\n"
   let data := lines |>.flatMap (·.toList) |>.toArray
-  let size := ⟨lines[0]!.length, lines.length⟩
-  { data, size }
+  let width := lines[0]!.length
+  let height := lines.length
+  { data, width, height }
 
 instance : ToString (Grid Char) where
   toString g :=
-    let lines := g.data.toList.toChunks g.size.x |>.map String.ofList
+    let lines := g.data.toList.toChunks g.width |>.map String.ofList
     lines.intersperse "\n" |> String.join
 
 
@@ -56,20 +58,18 @@ def parse (input : String) : Grid Char :=
   Grid.parse! input
 
 
-abbrev V := Vec₂ Int
-
-def directions : List V := [
+def directions : List Vec₂ := [
   ⟨-1, -1⟩, ⟨ 0, -1⟩, ⟨ 1, -1⟩,
   ⟨-1,  0⟩,           ⟨ 1,  0⟩,
   ⟨-1,  1⟩, ⟨ 0,  1⟩, ⟨ 1,  1⟩,
 ]
 
-def Grid.positions (g : Grid α) : List V :=
-  let xs := List.range g.size.x |>.map Int.ofNat
-  let ys := List.range g.size.y |>.map Int.ofNat
+def Grid.positions (g : Grid α) : List Vec₂ :=
+  let xs := List.range g.width |>.map Int.ofNat
+  let ys := List.range g.height |>.map Int.ofNat
   List.product xs ys |>.map (fun (x, y) => ⟨x, y⟩)
 
-def expand (pos dir : V) (n : Nat) : List V :=
+def expand (pos dir : Vec₂) (n : Nat) : List Vec₂ :=
   List.range n |>.map Int.ofNat |>.map (pos + dir * .)
 
 def part₁ (input : String) : Int :=
@@ -83,11 +83,11 @@ def part₁ (input : String) : Int :=
     |>.length
 
 
-def offsets : List V := [ ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩, ⟨-1, 1⟩, ⟨1, -1⟩ ]
+def offsets : List Vec₂ := [ ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩, ⟨-1, 1⟩, ⟨1, -1⟩ ]
 
 def patterns : List String := [ "AMSMS", "AMSSM", "ASMMS", "ASMSM" ]
 
-def extract (p : V) (os : List V) := os.map (p + ·)
+def extract (p : Vec₂) (os : List Vec₂) := os.map (p + ·)
 
 def part₂ (input : String) : Int :=
   let g := parse input

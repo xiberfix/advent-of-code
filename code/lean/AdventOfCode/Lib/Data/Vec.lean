@@ -1,25 +1,22 @@
-structure Vec₂ (α : Type u) where
-  x : α
-  y : α
+structure Vec₂ where
+  x : Int
+  y : Int
 deriving Inhabited, Repr, BEq, Hashable
 
-instance [Add α] : Add (Vec₂ α) where
+instance : Add Vec₂ where
   add u v := ⟨u.x + v.x, u.y + v.y⟩
 
-instance [Sub α] : Sub (Vec₂ α) where
+instance : Sub Vec₂ where
   sub u v := ⟨u.x - v.x, u.y - v.y⟩
 
-instance [Mul α] : HMul α (Vec₂ α) (Vec₂ α) where
+instance : HMul Int Vec₂ Vec₂ where
   hMul a u := ⟨a * u.x, a * u.y⟩
 
-instance [Mul α] : HMul (Vec₂ α) α (Vec₂ α) where
+instance : HMul Vec₂ Int Vec₂ where
   hMul u a := ⟨u.x * a, u.y * a⟩
 
-instance [Neg α] : Neg (Vec₂ α) where
+instance : Neg Vec₂ where
   neg u := ⟨-u.x, -u.y⟩
 
-instance [ToString α] : ToString (Vec₂ α) where
+instance : ToString Vec₂ where
   toString u := s!"({u.x}, {u.y})"
-
-instance [Coe α β] : Coe (Vec₂ α) (Vec₂ β) where
-  coe u := ⟨u.x, u.y⟩
