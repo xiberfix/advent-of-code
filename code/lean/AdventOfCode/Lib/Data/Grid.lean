@@ -1,4 +1,6 @@
+import AdventOfCode.Lib.Ext.Iter
 import AdventOfCode.Lib.Data.Vec
+import AdventOfCode.Lib.Parser
 
 
 /--
@@ -43,4 +45,25 @@ instance : GetElem? (Grid α) Vec₂ α (fun g p => (g.get? p).isSome) where
   getElem? g p   := g.get? p
   getElem! g p   := g.get! p
 
+
+def ofRows (rows : Array (Array α)) : Option (Grid α) := do
+  let width ← rows.iter.map (·.size) |>.uniform?
+  return { width, height := rows.size, cells := rows.flatten }
+
 end Grid
+
+
+namespace Parser
+
+def gridOf (cell : Parser α) : Parser (Grid α) := do
+  let rows ← linesOf (many1 cell)
+  let some g := Grid.ofRows rows
+    | failure
+  pure g
+
+def charGrid : Parser (Grid Char) :=
+  gridOf (satisfy (· != '\n'))
+
+end Parser
+
+export Parser (gridOf charGrid)
