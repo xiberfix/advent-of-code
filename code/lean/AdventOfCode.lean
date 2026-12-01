@@ -1,3 +1,3 @@
-import AdventOfCode.Utils
+import AdventOfCode.Lib
 import AdventOfCode.Runner
 import AdventOfCode.Year2024

@@ -1,4 +1,4 @@
-import AdventOfCode.Utils
+import AdventOfCode.Lib
 
 
 def List.product (xs : List α) (ys : List β) : List (α × β) :=

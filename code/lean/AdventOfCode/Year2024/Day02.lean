@@ -1,5 +1,4 @@
-import AdventOfCode.Parser
-import AdventOfCode.Utils
+import AdventOfCode.Lib
 
 open Std
 
