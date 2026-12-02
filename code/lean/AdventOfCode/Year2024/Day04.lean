@@ -10,36 +10,24 @@ namespace Year2024.Day04
 def parser := charGrid
 
 
-def directions : List Vec₂ := [
-  ⟨-1, -1⟩, ⟨ 0, -1⟩, ⟨ 1, -1⟩,
-  ⟨-1,  0⟩,           ⟨ 1,  0⟩,
-  ⟨-1,  1⟩, ⟨ 0,  1⟩, ⟨ 1,  1⟩,
-]
-
-def expand (pos dir : Vec₂) (n : Nat) : List Vec₂ :=
-  List.range n |>.map Int.ofNat |>.map (pos + dir * .)
-
 def part₁ (input : String) : Int :=
   let g := input.parse parser
   let pattern := "XMAS".toList
   let k := pattern.length
-  List.product g.positions.toList directions
-    |>.map (fun (pos, dir) => expand pos dir k)
-    |>.map (fun ray => ray.map (g.getD · '.'))
+  List.product g.positions.toList Vec₂.directions₈
+    |>.map (fun (pos, dir) => pos.ray dir k |>.map (g.getD · '.') |>.toList)
     |>.filter (. == pattern)
     |>.length
 
 
-def offsets : List Vec₂ := [ ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩, ⟨-1, 1⟩, ⟨1, -1⟩ ]
+def offsets : List Vec₂ := [0, .upLeft, .downRight, .downLeft, .upRight]
 
 def patterns : List String := [ "AMSMS", "AMSSM", "ASMMS", "ASMSM" ]
-
-def extract (p : Vec₂) (os : List Vec₂) := os.map (p + ·)
 
 def part₂ (input : String) : Int :=
   let g := input.parse parser
   g.positions.toList
-    |>.map (fun pos => (extract pos offsets) |>.map (fun p => g.getD p '.') |> String.ofList)
+    |>.map (fun pos => offsets.map (pos + ·) |>.map (fun p => g.getD p '.') |> String.ofList)
     |>.filter (fun val => patterns.any (· == val))
     |>.length
 
