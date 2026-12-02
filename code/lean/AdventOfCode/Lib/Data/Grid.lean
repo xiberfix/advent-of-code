@@ -98,6 +98,9 @@ def ofRows (rows : Array (Array α)) : Option (Grid α) := do
   else
     none
 
+instance {α : Type} [ToString α] : ToString (Grid α) where
+  toString g := g.rows.map (·.joinString) |>.intercalateString "\n"
+
 end Grid
 
 
