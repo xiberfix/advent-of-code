@@ -61,6 +61,19 @@ instance : GetElem? (Grid α) Vec₂ α (fun g p => p.InBounds g) where
   getElem! g p   := g.get! p
 
 
+def row (g : Grid α) (y : Nat) (_ : y < g.height) :=
+  g.cells.toArray[y * g.width ...< (y + 1) * g.width].iter
+
+def row? (g : Grid α) (y : Nat) :=
+  if h : y < g.height then some (g.row y h) else none
+
+def col (g : Grid α) (x : Nat) (_ : x < g.width) :=
+  (x...g.cells.size).iter.stepSize g.width |>.filterMap (g.cells[·]?)
+
+def col? (g : Grid α) (x : Nat) :=
+  if h : x < g.width then some (g.col x h) else none
+
+
 def positions (g : Grid α) :=
   (0...g.cells.size).iter.map g.posOf
 
@@ -69,6 +82,12 @@ def values (g : Grid α) :=
 
 def entries (g : Grid α) :=
   g.positions.zip g.values
+
+def rows (g : Grid α) :=
+  (0...g.height).iter.filterMap g.row?
+
+def cols (g : Grid α) :=
+  (0...g.width).iter.filterMap g.col?
 
 
 def ofRows (rows : Array (Array α)) : Option (Grid α) := do
