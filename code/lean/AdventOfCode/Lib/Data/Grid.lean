@@ -28,7 +28,7 @@ abbrev Vec₂.InBounds (g : Grid α) (p : Vec₂) : Prop :=
 
 namespace Grid
 
-abbrev rowMajor (w x y : Nat) : Nat :=
+private abbrev rowMajor (w x y : Nat) : Nat :=
   y * w + x
 
 private theorem rowMajor_lt {x y w h : Nat} (hx : x < w) (hy : y < h) : rowMajor w x y < w * h := by
@@ -36,8 +36,12 @@ private theorem rowMajor_lt {x y w h : Nat} (hx : x < w) (hy : y < h) : rowMajor
   simp only [Nat.succ_mul, Nat.mul_comm h, rowMajor] at *
   omega
 
-def index (g : Grid α) (p : Vec₂) (h : p.InBounds g) : Fin (g.width * g.height) :=
+private def index (g : Grid α) (p : Vec₂) (h : p.InBounds g) : Fin (g.width * g.height) :=
   ⟨rowMajor g.width p.x.toNat p.y.toNat, rowMajor_lt (by omega) (by omega)⟩
+
+private def posOf (g : Grid α) (i : Nat) : Vec₂ :=
+  ⟨(i % g.width : Nat), (i / g.width : Nat)⟩
+
 
 def get (g : Grid α) (p : Vec₂) (h : p.InBounds g) : α :=
   g.cells[g.index p h]
@@ -55,6 +59,16 @@ instance : GetElem? (Grid α) Vec₂ α (fun g p => p.InBounds g) where
   getElem  g p h := g.get  p h
   getElem? g p   := g.get? p
   getElem! g p   := g.get! p
+
+
+def positions (g : Grid α) :=
+  (0...g.cells.size).iter.map g.posOf
+
+def values (g : Grid α) :=
+  g.cells.iter
+
+def entries (g : Grid α) :=
+  g.positions.zip g.values
 
 
 def ofRows (rows : Array (Array α)) : Option (Grid α) := do

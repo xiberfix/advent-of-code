@@ -35,11 +35,6 @@ def directions : List Vec₂ := [
   ⟨-1,  1⟩, ⟨ 0,  1⟩, ⟨ 1,  1⟩,
 ]
 
-def _root_.Grid.positions (g : Grid α) : List Vec₂ :=
-  let xs := List.range g.width |>.map Int.ofNat
-  let ys := List.range g.height |>.map Int.ofNat
-  List.product xs ys |>.map (fun (x, y) => ⟨x, y⟩)
-
 def expand (pos dir : Vec₂) (n : Nat) : List Vec₂ :=
   List.range n |>.map Int.ofNat |>.map (pos + dir * .)
 
@@ -47,7 +42,7 @@ def part₁ (input : String) : Int :=
   let g := input.parse parser
   let pattern := "XMAS".toList
   let k := pattern.length
-  List.product g.positions directions
+  List.product g.positions.toList directions
     |>.map (fun (pos, dir) => expand pos dir k)
     |>.map (fun ray => ray.map (g.getD · '.'))
     |>.filter (. == pattern)
@@ -62,7 +57,7 @@ def extract (p : Vec₂) (os : List Vec₂) := os.map (p + ·)
 
 def part₂ (input : String) : Int :=
   let g := input.parse parser
-  g.positions
+  g.positions.toList
     |>.map (fun pos => (extract pos offsets) |>.map (fun p => g.getD p '.') |> String.ofList)
     |>.filter (fun val => patterns.any (· == val))
     |>.length
