@@ -1,7 +1,5 @@
 import AdventOfCode.Lib
 
-open Std
-
 namespace Year2024.Day02
 
 def parser := linesOf (int.sepBy1 ' ')
@@ -28,12 +26,12 @@ def isSafe (report : Array Int) (tolerance : Nat) : Bool :=
 
 def part₁ (input : String) : Int :=
   let reports := input.parse parser
-  reports.countP (fun report => isSafe report 0)
+  reports.countP (isSafe · 0)
 
 
 def part₂ (input : String) : Int :=
   let reports := input.parse parser
-  reports.countP (fun report => isSafe report 1)
+  reports.countP (isSafe · 1)
 
 
 def test : String := r"

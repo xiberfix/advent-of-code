@@ -15,9 +15,9 @@ def parser := many (step op) <&> (·.filterMap id)
       p!"do()"             <&> fun _      => .on,
       p!"don't()"          <&> fun _      => .off,
     ]
-    step {α : Type} (p : Parser α) : Parser (Option α) := choice [
+    step p := choice [
       p       <&> fun x => some x,
-      anyChar <&> fun _ => none
+      anyChar <&> fun _ => none,
     ]
 
 

@@ -7,13 +7,17 @@ def parser := linesOf p!"{int}   {int}"
 
 def part₁ (input : String) : Int :=
   let (ls, rs) := input.parse parser |>.unzip
-  ls.qsort.iter.zip rs.qsort.iter |>.map (fun (l, r) => dist l r) |>.sum
+  ls.qsort.iter.zip rs.qsort.iter
+    |>.map (fun (l, r) => dist l r)
+    |>.sum
 
 
 def part₂ (input : String) : Int :=
   let (ls, rs) := input.parse parser |>.unzip
   let counts := rs.iter.counts
-  ls.iter |>.map (fun k => k * counts.getD k 0) |>.sum
+  ls.iter
+    |>.map (fun k => k * counts.getD k 0)
+    |>.sum
 
 
 def test : String := r"
