@@ -1,35 +1,30 @@
 import AdventOfCode.Lib
 
-
-def List.product (xs : List α) (ys : List β) : List (α × β) :=
-  xs.flatMap (fun x => ys.map (x, · ))
-
-
 namespace Year2024.Day04
 
 def parser := charGrid
 
 
+def sample (g : Grid Char) (p : Vec₂) (offsets : Array Vec₂) : String :=
+  offsets.iter.map (fun dp => g.getD (p + dp) '.') |>.joinString
+
+
 def part₁ (input : String) : Int :=
   let g := input.parse parser
-  let pattern := "XMAS".toList
-  let k := pattern.length
-  List.product g.positions.toList Vec₂.directions₈
-    |>.map (fun (pos, dir) => pos.ray dir k |>.map (g.getD · '.') |>.toList)
-    |>.filter (. == pattern)
-    |>.length
+  let xmas := "XMAS"
+  let rays := Vec₂.directions₈.map (Vec₂.ray 0 · xmas.length |>.toArray)
+  g.positions
+    |>.map (fun pos => rays.countP (sample g pos · == xmas))
+    |>.sum
 
-
-def offsets : List Vec₂ := [0, .upLeft, .downRight, .downLeft, .upRight]
-
-def patterns : List String := [ "AMSMS", "AMSSM", "ASMMS", "ASMSM" ]
 
 def part₂ (input : String) : Int :=
   let g := input.parse parser
-  g.positions.toList
-    |>.map (fun pos => offsets.map (pos + ·) |>.map (fun p => g.getD p '.') |> String.ofList)
-    |>.filter (fun val => patterns.any (· == val))
-    |>.length
+  let mas s := s == "MAS" || s == "SAM"
+  let d₁ := #[.upLeft, 0, .downRight]
+  let d₂ := #[.upRight, 0, .downLeft]
+  g.positions
+    |>.countP (fun pos => mas (sample g pos d₁) && mas (sample g pos d₂))
 
 
 def test : String := r"

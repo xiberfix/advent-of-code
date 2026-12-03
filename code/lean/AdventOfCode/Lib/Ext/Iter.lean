@@ -17,6 +17,10 @@ def Std.Iter.counts [Iterator α Id β] [IteratorLoop α Id Id] [BEq β] [Hashab
   let bump c := some (c.getD 0 + 1)
   it.fold (init := {}) (fun acc k => acc.alter k bump)
 
+def Std.Iter.countP [Iterator α Id β]
+    (it : Iter (α := α) β) (p : β → Bool) : Nat :=
+  (it.filter p).length
+
 def Std.Iter.findIdx? [Iterator α Id β] [IteratorLoop α Id Id]
     (it : Iter (α := α) β) (p : β → Bool) : Option Nat := Id.run do
   let mut idx := 0
