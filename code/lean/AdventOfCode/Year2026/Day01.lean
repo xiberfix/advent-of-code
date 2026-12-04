@@ -11,8 +11,10 @@ def part₁ (input : String) : Int :=
     |>.iter.map (·.1) |>.take 3 |>.prod
 
 
-def part₂ (_input : String) : Int :=
-  0
+def part₂ (input : String) : Int :=
+  let ids := input.parse parser
+  ids.iter.counts.toArray.qsort (·.2 < ·.2)
+    |>.iter.map (·.1) |>.take 3 |>.prod
 
 
 def test : String := r"
@@ -40,4 +42,4 @@ def test : String := r"
 "
 
 #eval part₁ test -- 186276
-#eval part₂ test -- ?
+#eval part₂ test -- 193050
