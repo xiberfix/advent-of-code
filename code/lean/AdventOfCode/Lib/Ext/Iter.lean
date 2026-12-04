@@ -30,6 +30,10 @@ def Std.Iter.findIdx? [Iterator α Id β] [IteratorLoop α Id Id]
     idx := idx + 1
   return none
 
+def Std.Iter.cons [Iterator α Id β]
+    (x : β) (it : Iter (α := α) β) :=
+  [x].iter.append it
+
 def Std.Iter.zipNext [Iterator α Id β]
     (it : Iter (α := α) β) :=
   it.zip (it.drop 1)
