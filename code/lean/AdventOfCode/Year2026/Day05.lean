@@ -1,5 +1,4 @@
 import AdventOfCode.Lib
-import Std.Data.HashMap
 
 namespace Year2026.Day05
 
@@ -37,25 +36,10 @@ def run (s : Nat) : Op → Nat
     oct n := Nat.toDigits 8 n |>.map (·.toNat - '0'.toNat) |> num
 
 
-def closure [BEq α] [Hashable α] (start : α) (adj : α → Array α) (n : Nat) : Std.HashSet α := Id.run do
-  let mut visited : Std.HashSet α := {start}
-  let mut current := #[start]
-  for _ in 0...n do
-    let mut next := #[]
-    for u in current do
-      for v in adj u do
-        unless visited.contains v do
-          visited := visited.insert v
-          next := next.push v
-    if next.isEmpty then break
-    current := next
-  return visited
-
-
 def part₁ (input : String) : Int :=
   let ops := input.parse parser
   let adj n := ops.map (run n ·)
-  let numbers := closure 0 adj 3
+  let numbers := Graph.reachable 0 adj 3
   numbers.iter.sum
 
 
@@ -63,7 +47,7 @@ def part₂ (input : String) : Int :=
   let ops := input.parse parser
   let run' n op := let x := run n op; if x > 9999 then n else x
   let adj n := ops.map (run' n ·)
-  let numbers := closure 0 adj 1000
+  let numbers := Graph.reachable 0 adj 1000
   numbers.iter.sum
 
 
