@@ -52,4 +52,9 @@ def neighbors₈ (p : Vec₂) :=
 def ray (p dir : Vec₂) (n : Nat) :=
   (0...n).iter.map fun (i : Nat) => p + dir * (i : Int)
 
+
+def rotCW (v : Vec₂) : Vec₂ := ⟨-v.y, v.x⟩
+
+def rotCCW (v : Vec₂) : Vec₂ := ⟨v.y, -v.x⟩
+
 end Vec₂
