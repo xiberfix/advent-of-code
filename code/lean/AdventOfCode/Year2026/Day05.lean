@@ -54,17 +54,22 @@ def closure [BEq α] [Hashable α] (start : α) (adj : α → Array α) (n : Nat
 
 def part₁ (input : String) : Int :=
   let ops := input.parse parser
-  let numbers := closure 0 (fun n => ops.map (run n)) 3
+  let adj n := ops.map (run n ·)
+  let numbers := closure 0 adj 3
   numbers.iter.sum
 
 
-def part₂ (_input : String) : Int :=
-  0
+def part₂ (input : String) : Int :=
+  let ops := input.parse parser
+  let run' n op := let x := run n op; if x > 9999 then n else x
+  let adj n := ops.map (run' n ·)
+  let numbers := closure 0 adj 1000
+  numbers.iter.sum
 
 
 def test : String := r"
 [9] [*9] [/2] [1->9] [oct] [bksp]
 "
 
-#eval part₁ test -- 4268
-#eval part₂ test -- ?
+#eval part₁ test -- 4,268
+#eval part₂ test -- 35,332,647
