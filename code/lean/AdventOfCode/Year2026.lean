@@ -5,6 +5,7 @@ import AdventOfCode.Year2026.Day03
 import AdventOfCode.Year2026.Day04
 import AdventOfCode.Year2026.Day05
 import AdventOfCode.Year2026.Day06
+import AdventOfCode.Year2026.Day07
 
 namespace Year2026
 
@@ -15,6 +16,7 @@ def solvers : List Solver := [
   solver 2026 04 Day04.part₁ Day04.part₂,
   solver 2026 05 Day05.part₁ Day05.part₂,
   solver 2026 06 Day06.part₁ Day06.part₂,
+  solver 2026 07 Day07.part₁ Day07.part₂,
 ]
 
 end Year2026

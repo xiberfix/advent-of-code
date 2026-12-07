@@ -91,6 +91,11 @@ def int : Parser Int := do
   let i := if negative then Int.negOfNat n else Int.ofNat n
   return i
 
+def ident : Parser String := do
+  let s ← takeChars1 Char.isAlphanum
+  guard !s.front.isDigit
+  return s.toString
+
 
 def optional (p : Parser α) : Parser (Option α) :=
   (some <$> p) <|> pure none
@@ -198,7 +203,7 @@ end Parser
 
 
 export Parser (
-  satisfy char anyChar string eos eol nat int
+  satisfy char anyChar string eos eol nat int ident
   optional choice
   many1 many sepBy1 sepBy endBy1 endBy
   linesOf blocksOf

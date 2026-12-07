@@ -21,6 +21,9 @@ instance : HMul Int Vec₂ Vec₂ where
 instance : HMul Vec₂ Int Vec₂ where
   hMul u a := ⟨u.x * a, u.y * a⟩
 
+instance : HDiv Vec₂ Int Vec₂ where
+  hDiv u a := ⟨u.x / a, u.y / a⟩
+
 instance : Neg Vec₂ where
   neg u := ⟨-u.x, -u.y⟩
 
