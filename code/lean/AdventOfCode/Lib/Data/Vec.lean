@@ -57,4 +57,15 @@ def rotCW (v : Vec₂) : Vec₂ := ⟨-v.y, v.x⟩
 
 def rotCCW (v : Vec₂) : Vec₂ := ⟨v.y, -v.x⟩
 
+def flipX (v : Vec₂) : Vec₂ := ⟨-v.x, v.y⟩
+
+def flipY (v : Vec₂) : Vec₂ := ⟨v.x, -v.y⟩
+
+def transpose (v : Vec₂) : Vec₂ := ⟨v.y, v.x⟩
+
+def antiTranspose (v : Vec₂) : Vec₂ := ⟨-v.y, -v.x⟩
+
+def orientations : List (Vec₂ → Vec₂) :=
+  [id, rotCW, (-·), rotCCW, flipX, flipY, transpose, antiTranspose]
+
 end Vec₂
